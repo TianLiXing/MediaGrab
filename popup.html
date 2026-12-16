@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>音视频下载助手</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 320px; font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #1f2329; background: #fff; }
+  .wrap { padding: 16px; }
+  h1 { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  .field { margin-bottom: 12px; }
+  .field > label { display: block; font-size: 12px; color: #8a9099; margin-bottom: 6px; }
+  textarea { width: 100%; height: 60px; resize: vertical; padding: 8px 10px; border: 1px solid #e0e3e8; border-radius: 8px; font-size: 13px; font-family: inherit; }
+  textarea:focus { outline: none; border-color: #1f2329; }
+  select { width: 100%; padding: 8px 10px; border: 1px solid #e0e3e8; border-radius: 8px; font-size: 13px; background: #fff; color: #1f2329; }
+  select:focus { outline: none; border-color: #1f2329; }
+  .type { display: flex; gap: 8px; }
+  .type label { flex: 1; text-align: center; padding: 8px 0; border-radius: 8px; border: 1px solid #e0e3e8; cursor: pointer; font-size: 13px; }
+  .type input { display: none; }
+  .type label:has(input:checked) { background: #1f2329; color: #fff; border-color: #1f2329; }
+  button { width: 100%; padding: 10px 0; border: none; border-radius: 8px; background: #1f2329; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+  button:hover { background: #2f3540; }
+  button:disabled { background: #b9bec7; cursor: not-allowed; }
+  .progress { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .progress[hidden] { display: none; }
+  .bar { height: 6px; background: #eef0f3; border-radius: 3px; overflow: hidden; }
+  #fill { height: 100%; background: #1f2329; width: 0%; transition: width .2s ease; }
+  #status { font-size: 12px; color: #8a9099; text-align: center; }
+  .tip { margin-top: 10px; font-size: 11px; color: #b0b5bd; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>音视频下载</h1>
+  <div class="field">
+    <label>视频链接</label>
+    <textarea id="link" placeholder="粘贴 B站/抖音视频链接，留空自动识别当前页"></textarea>
+  </div>
+  <div class="field">
+    <label>下载类型</label>
+    <div class="type">
+      <label><input type="radio" name="type" value="video" checked> 视频</label>
+      <label><input type="radio" name="type" value="audio"> 音频</label>
+    </div>
+  </div>
+  <div class="field" id="quality-field" hidden>
+    <label>清晰度</label>
+    <select id="quality">
+      <option value="80">1080P</option>
+      <option value="64">720P</option>
+      <option value="32">480P</option>
+      <option value="16">360P</option>
+    </select>
+  </div>
+  <button id="download">下载</button>
+  <div class="tip">音频将统一导出 MP3</div>
+  <div class="progress" id="progress" hidden>
+    <div class="bar"><div id="fill"></div></div>
+    <div id="status">准备中…</div>
+  </div>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>
